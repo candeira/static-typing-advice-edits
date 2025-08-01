@@ -20,3 +20,4 @@ assistance from Javier Candeira (`@candeira`_) and Grace Young (`@gracey-dev`_).
    :maxdepth: 1
 
    advice/understanding_annotations
+   advice/understanding_typevars
