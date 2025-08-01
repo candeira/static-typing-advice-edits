@@ -1,0 +1,8 @@
+.DS_Store
+*.egg-info/
+.venv/
+__pycache__/
+*.pyc
+.tox/
+dist/
+pip-wheel-metadata/
