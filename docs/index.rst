@@ -21,3 +21,4 @@ assistance from Javier Candeira (`@candeira`_) and Grace Young (`@gracey-dev`_).
 
    advice/understanding_annotations
    advice/understanding_typevars
+   advice/strongly_typed_decorators_and_descriptors
