@@ -15,3 +15,12 @@ assistance from Javier Candeira (`@candeira`_) and Grace Young (`@gracey-dev`_).
 .. _@candeira: https://github.com/candeira
 
 .. _@gracey-dev: https://github.com/gracey-dev
+
+.. toctree::
+   :maxdepth: 1
+
+   advice/understanding_annotations
+   advice/understanding_typevars
+   advice/strongly_typed_decorators_and_descriptors
+   advice/using_abc_vs_protocols
+   advice/types_for_args_and_kwargs
