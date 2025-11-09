@@ -15,3 +15,8 @@ assistance from Javier Candeira (`@candeira`_) and Grace Young (`@gracey-dev`_).
 .. _@candeira: https://github.com/candeira
 
 .. _@gracey-dev: https://github.com/gracey-dev
+
+.. toctree::
+   :maxdepth: 1
+
+   advice/understanding_annotations
