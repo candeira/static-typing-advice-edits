@@ -27,3 +27,4 @@ assistance from Javier Candeira (`@candeira`_) and Grace Young (`@gracey-dev`_).
    advice/django_querysets
    advice/type_annotations_for_django_views
    advice/type_annotations_for_django_forms
+   advice/type_annotations_for_django_commands
