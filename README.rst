@@ -1,4 +1,4 @@
-Static typing advice and django consistency enforcer
-====================================================
+Static typing advice for Python
+===============================
 
 https://kraken-static-typing-advice.readthedocs.io
