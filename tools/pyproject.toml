@@ -1,0 +1,13 @@
+[project]
+name = "tools"
+version = "0.1"
+dependencies = [
+    "click>=8.1.7",
+]
+
+[project.optional-dependencies]
+docs = [
+    "sphinx-autobuild==2024.10.3",
+    "sphinx-rtd-theme==3.0.2",
+    "sphinx==8.2.3",
+]
