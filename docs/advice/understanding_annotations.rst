@@ -48,7 +48,7 @@ it's called on, but there is no restriction on whether that object is the same
 instance or a new instance.
 
 Lesson 2: What something has is a description of its API surface
------------------------------------------------------------------
+----------------------------------------------------------------
 
 Python has an "object model" that allows us to change the behaviour of an object
 by implementing special "dunder" attributes on that object
