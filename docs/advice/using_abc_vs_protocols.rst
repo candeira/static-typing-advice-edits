@@ -616,12 +616,12 @@ Doing this means any object that has a ``process`` method that doesn't require
 any arguments and returns a boolean can be used by this function.
 
 This function is the perfect lego piece, it makes no assumption about what is
-passed in or it's purpose other than what it wants to do with the object.
+passed in or its purpose other than what it wants to do with the object.
 It depends on the caller to know what purpose is being satisfied by using its
 functionality.
 
 It can be a smell for this kind of function to have opinions about what higher
-purpose it has! It is but a soldier doing it's one assigned task!
+purpose it has! It is but a soldier doing its one assigned task!
 
 The main exception to leaning towards abc classes for protocols is for
 representing callable objects.
