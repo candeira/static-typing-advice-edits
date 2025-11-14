@@ -47,7 +47,7 @@ This ``clone`` method must return an object that matches the type of the instanc
 it's called on, but there is no restriction on whether that object is the same
 instance or a new instance.
 
-Lesson 2: What something has is a description of it's API surface
+Lesson 2: What something has is a description of its API surface
 -----------------------------------------------------------------
 
 Python has an "object model" that allows us to change the behaviour of an object
@@ -57,7 +57,7 @@ by implementing special "dunder" attributes on that object
 For example an object that implements ``__call__`` is a callable object.
 
 You can actually see this if you create a function in Python and see what
-attributes it has!::
+attributes it has::
 
     Python 3.12.9 (main, Feb 17 2025, 09:33:34) [Clang 16.0.0 (clang-1600.0.26.6)] on darwin
     Type "help", "copyright", "credits" or "license" for more information.
@@ -67,7 +67,7 @@ attributes it has!::
     ['__annotations__', '__builtins__', **'__call__'**, '__class__', '__closure__', '__code__', '__defaults__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__get__', '__getattribute__', '__getstate__', '__globals__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__kwdefaults__', '__le__', '__lt__', '__module__', '__name__', '__ne__', '__new__', '__qualname__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__type_params__']
     >>>
 
-Every object in python has ``object`` as it's ancestor and so (with some extra
+Every object in python has ``object`` as its ancestor and so (with some extra
 nuance we'll skip here) everything at least has the following on it:
 
 .. code-block:: python
@@ -277,7 +277,7 @@ So in this case when we do:
 Our implementation of ``takes_a_func``  will work because when we pass only one
 positional argument into ``_example_has_additional_args_but_they_are_not_required``
 the body of that function will take the value we provided and set the other
-argument to it's default value of an empty string.
+argument to its default value of an empty string.
 
 But if we instead had:
 
@@ -386,7 +386,7 @@ So when we compare ``process_double`` to ``ProcessCommon`` we see that
 You can see this in how there are no mypy errors for the implementation of
 ``takes_processor`` because that implementation is completely type safe.
 The only two requirements for ``ProcessCommon`` is that the object we pass in
-has ``Common`` in it's mro somewhere which is true for instances of ``Common``,
+has ``Common`` in its mro somewhere which is true for instances of ``Common``,
 ``Doubler`` and ``Tripler``. 
 
 So we can pass in a function that doesn't handle ``Common`` or ``Tripler``,
@@ -442,7 +442,7 @@ And implement a function that returns a Common:
     def makes_common() -> Common: ...
 
 When we use this function we expect that the variable we get back has ``Common``
-in it's mro and thus has a read-only property on it called ``number`` that is an
+in its mro and thus has a read-only property on it called ``number`` that is an
 integer. So we expect to always be able to do this:
 
 .. code-block:: python
