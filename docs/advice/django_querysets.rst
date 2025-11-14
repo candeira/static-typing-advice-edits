@@ -446,7 +446,7 @@ There a few ways we end up with non unique Querysets:
 
 - Models with the same name in different parts of the codebase that don't define
   a custom Queryset with a unique name
-- Abstract models having it's own concrete Queryset (see section above about
+- Abstract models having its own concrete Queryset (see section above about
   abstract models)
 - Concrete models using the same custom Queryset
 - Multiple abstract models with the same name having a reverse relationship to
