@@ -461,12 +461,12 @@ confusing errors where it's substituted in the wrong custom queryset:
 
 .. code-block:: python
 
-    class _AusElectricityMeterQuerySet(models.QuerySet["ElectricityMeter"]):
+    class _OnPremiseDispenserQuerySet(models.QuerySet["Dispenser"]):
         pass
 
 
-    class ElectricityMeter(models.Model):
-        objects = _AusElectricityMeterQuerySet.as_manager()
+    class Dispenser(models.Model):
+        objects = _OnPremiseDispenserQuerySet.as_manager()
 
 Note that instead of referring to the Queryset by name we can use:
 
@@ -474,25 +474,25 @@ Note that instead of referring to the Queryset by name we can use:
 
     from extended_mypy_django_plugin import DefaultQuerySet
 
-    DefaultQuerySet[ElectricityMeter]
+    DefaultQuerySet[Dispenser]
 
-This annotation will resolve to either ``models.QuerySet[ElectricityMeter]`` if
-the model has no custom Queryset, otherwise ``_AusElectricityMeterQuerySet`` in
-this case.
+This annotation will resolve to either ``models.QuerySet[Dispenser]`` if
+the model has no custom Queryset. However, since we have defined a custom Queryset,
+in this case it will resolve too ``_OnPremiseDispenserQuerySet``.
 
 You can also do this to have an explicit reference to the Queryset
 
 .. code-block:: python
 
-    class _AusElectricityMeterQuerySet(models.QuerySet["ElectricityMeter"]):
+    class _OnPremiseDispenserQuerySet(models.QuerySet["Dispenser"]):
         pass
 
 
-    ElectricityMeterQuerySet = _AusElectricityMeterQuerySet
+    DispenserQuerySet = _OnPremiseDispenserQuerySet
 
 
-    class ElectricityMeter(models.Model):
-        objects = _AusElectricityMeterQuerySet.as_manager()
+    class Dispenser(models.Model):
+        objects = _OnPremiseDispenserQuerySet.as_manager()
 
 
 Abstract models should not have their own custom managers
