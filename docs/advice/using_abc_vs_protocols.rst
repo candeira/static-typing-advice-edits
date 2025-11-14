@@ -505,17 +505,17 @@ Let's say we have this manager class:
 .. code-block:: python
 
     class BaseManager:
-        def get_market_name_from_meter(self, meter: CommonMeter) -> str:
-            return meter.market_name
+        def get_vendor_name_from_dispenser(self, dispenser: CommonDispenser) -> str:
+            return dispenser.vendor_name
 
 This is very restrictive because it means when we try to specialise such a manager
-managers we need to worry about all the different meter types rather than only
+managers we need to worry about all the different dispenser types rather than only
 the specialised one.
 
 There are two solutions to this
 
-1. Make CommonManager generic to the type of the meter
-2. Make the CommonManager not care about the meter
+1. Make CommonManager generic to the type of the dispenser
+2. Make the CommonManager not care about the dispenser
 
 Let's talk about option (2)
 
@@ -523,70 +523,69 @@ Let's talk about option (2)
 
     import pkgutil
 
-    class CommonMeter:
+    class CommonDispenser
         """
-        Imagine this is a thing, it's a placeholder for this example
-        and that there is a mythical SpecialisedGasMeter and SpecialisedElecMeter
-        somewhere that are subclasses of this
+        A placeholder for this example that represents a generalized dispensing
+        mechanism that specialized dispensers can subclass.
         """
         
     class CommonManager(abc.ABC):
         @abc.abstractmethod
-        def do_something_with_meter(self) -> str: ...
+        def do_something_with_dispenser(self) -> str: ...
 
     @attrs.frozen
-    class GasManager(CommonManager):
-        meter: SpecialisedGasMeter
+    class CandyManager(CommonManager):
+        dispenser: SpecialisedCandyDispenser
         
-        def do_something_with_meter(self) -> str:
-            self.meter.some_gas_feature()
-            return "stuff"
+        def do_something_with_dispenser(self) -> str:
+            self.dispenser.some_candy_feature()
+            return "treats"
 
     @attrs.frozen
-    class ElecManager(CommonManager):
-        meter: SpecialisedElecMeter
+    class SnackManager(CommonManager):
+        dispenser: SpecialisedSnackDispenser
         
-        def do_something_with_meter(self) -> str:
-            self.meter.some_elec_feature()
-            return "stuff"
+        def do_something_with_dispenser(self) -> str:
+            self.dispenser.some_snack_feature()
+            return "bag of snacks"
             
 
-    class MakeManagerFromMeter(abc.ABC):
-        def make(self, *, meter: CommonMeter) -> CommonManager: ...
+    class MakeManagerFromDispenser(abc.ABC):
+        def make(self, *, dispenser: CommonDispenser) -> CommonManager: ...
         
-    def get_manager_from_meter(self, *, meter: CommonMeter) -> CommonManager:
-        constructor = pkgutil.resolve_name(settings.MANAGER_FROM_METER_MAKER)
+    def get_manager_from_dispenser(self, *, dispenser: CommonDispenser) -> CommonManager:
+        constructor = pkgutil.resolve_name(settings.MANAGER_FROM_DISPENSER_MAKER)
         maker = constructor()
-        assert isinstance(maker, MakeManagerFromMeter)
-        return maker.make(meter=meter)
+        assert isinstance(maker, MakeManagerFromDispenser)
+        return maker.make(dispenser=dispenser)
 
-    class SpecialisedMakeManagerFromMeter(abc.ABC):
-        def make(self, *, meter: CommonMeter) -> CommonManager:
-            match meter:
-                case SpecialisedGasMeter():
-                    return GasManager(meter=meter)
-                case SpecialisedElecMeter():
-                    return ElecManager(meter=meter)
+    class SpecialisedMakeManagerFromDispenser(abc.ABC):
+        def make(self, *, dispenser: CommonDispenser) -> CommonManager:
+            match dispenser:
+                case SpecialisedCandyDispenser():
+                    return CandyManager(dispenser=dispenser)
+                case SpecialisedSnackDispenser():
+                    return SnackManager(dispenser=dispenser)
                 case _:
-                    raise UnknownMeterType
+                    raise UnknownDispenserType
                     
 
-The difference is that we make a manager instance per instance of the meter.
-Rather than one manager instance that may take multiple meters.
+The difference is that we make a manager instance per instance of the dispense.
+Rather than one manager instance that may take multiple dispensers.
 
 It also means that the interface we work against is no longer generic and
 doesn't leak where the information is coming from
-(because the interface does not expose the meter itself).
+(because the interface does not expose the dispenser itself).
 
 It also means we can do things like this:
 
 .. code-block:: python
 
-    class GasManager(CommonManager):
-        meter: SpecialisedGasMeter
+    class CandyManager(CommonManager):
+        dispenser: SpecialisedCandyDispenser
     
-    def get_gas_manager(self, meter: SpecialisedGasMeter) -> GasManager:
-        return GasManager(meter=meter)
+    def get_candy_manager(self, dispenser: SpecialisedCandyDispenser) -> CandyManager:
+        return CandyManager(dispenser=dispenser)
 
 And use the manager we've already created to create other managers that get the
 objects we are working with. This makes it much easier to cater interesting edge
