@@ -70,7 +70,7 @@ Django provides some base classes that can be used to define these views:
     ]
 
 This example demonstrates that to use one of these class based views, the result
-of the classmethod ``as_view`` on such as class is used as a view.
+of the classmethod ``as_view`` on such a class is used as a view.
 
 Looking under the hood, we can see that the ``as_view`` classmethod effectively
 returns:

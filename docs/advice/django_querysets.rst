@@ -357,7 +357,7 @@ The two important things here are:
 Shared .new methods
 +++++++++++++++++++
 
-It can b e useful to define a ``MyModel.new()`` method for use outside of the model
+It can be useful to define a ``MyModel.new()`` method for use outside of the model
 instead of directly accessing ``MyModel.objects.create()``. This is a little less
 straightforward on an abstract model. For this we are able to use the
 ``Concrete.cast_as_concrete`` to make this work:
@@ -442,7 +442,7 @@ Unique Querysets
 We need to have unique Queryset names otherwise ``django-stubs`` gets confused and
 it's preferable to not confuse ``django-stubs`` (it can be a delicate flower!).
 
-There a few ways we end up with non unique Querysets:
+There are a few ways we end up with non unique Querysets:
 
 - Models with the same name in different parts of the codebase that don't define
   a custom Queryset with a unique name

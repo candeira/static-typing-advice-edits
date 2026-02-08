@@ -8,7 +8,7 @@ but since Python 3.5 we have had a formal system for writing comments in Python
 code that are easy for linters to extract type information from.
 
 The result is the Python ecosystem has linters that can warn a developer when
-they're code is not type safe. This document focuses specifically on the standard
+their code is not type safe. This document focuses specifically on the standard
 ``mypy`` type checking linter.
 
 Type annotations are effectively ``glorified comments`` and are only enforced at
@@ -484,8 +484,8 @@ They all still satisfy:
         def __call__(self) -> Common: ...
 
 Because whilst the object being returned in ``make_doubler`` and ``make_tripler``
-has more that what is required, they still return something that has ``Common``
-in it's mro.
+has more than what is required, they still return something that has ``Common``
+in its mro.
 
 .. note::
    📓 variance is a concept for understanding substitution rather than about
@@ -620,11 +620,11 @@ And something that expects a ``CreatesIntOrString``:
         created = creator()
         match created.number:
             case int():
-            print(created.number + 1)
+                print(created.number + 1)
             case str():
-            print(created.number.upper())
+                print(created.number.upper())
             case _:
-            assert_never(created.number)
+                assert_never(created.number)
 
 And use it
 

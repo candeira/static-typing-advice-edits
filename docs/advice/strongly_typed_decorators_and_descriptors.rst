@@ -203,11 +203,11 @@ Or if we're specifically wrapping a function:
         def __init__(self, message: str = "Called!") -> None:
             self.message = message
         
-        def __call__[**P_Args, T_ret](
+        def __call__[**P_Args, T_Ret](
             self, func: Callable[P_Args, T_Ret]
         ) -> Callable[P_Args, T_Ret]:
             @functools.wraps(func)
-            def wrapped(*args: P_Args.args, **kwargs: P_args.kwargs) -> T_Ret:
+            def wrapped(*args: P_Args.args, **kwargs: P_Args.kwargs) -> T_Ret:
                 print(self.message)
                 return func(*args, **kwargs)
             
@@ -218,7 +218,7 @@ that doesn't take arguments can also be specified as a class!
 
 .. code-block:: python
 
-    def log_on_call[**P_Args, T_Ret]:
+    class log_on_call[**P_Args, T_Ret]:
         def __init__(self, func: Callable[P_Args, T_Ret]) -> None:
             self.func = func
             
