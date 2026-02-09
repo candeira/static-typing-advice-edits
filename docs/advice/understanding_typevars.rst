@@ -121,7 +121,7 @@ it appears to the linter as a TypeVar.
     # my_variable has all the attributes/methods that an int has
 
     after_pass_through = pass_through(my_variable)
-    # after_pass_through is typed as the type use for the input, so it also
+    # after_pass_through is typed as the type used for the input, so it also
     # statically has all the attributes/methods that an int has
 
 It's possible to make it so that the code thinking about the TypeVar has
@@ -153,7 +153,7 @@ specific attributes and methods that are statically guaranteed to be available:
             print(self.number)
             
     # Valid because an instance of MyProcessor has a method on it
-    # called "process" that can be called with no paramaters and returns a None
+    # called "process" that can be called with no parameters and returns a None
     pass_through(MyProcessor(10))
 
 There is also the ability to constrain the TypeVar to exact types rather than

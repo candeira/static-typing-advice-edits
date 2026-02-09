@@ -322,7 +322,7 @@ The functionality provided by this decorator however is not how it seems:
         
     # The assertion type narrowing in the function won't fail
     # Because runtime_checkable doesn't check types
-    # It only checks existance.
+    # It only checks existence.
     takes_something(MyImplementation())
 
 The problem with the ``runtime_checkable`` is that it doesn't check that the types
