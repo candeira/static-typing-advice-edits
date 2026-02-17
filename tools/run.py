@@ -35,6 +35,8 @@ def docs(args: list[str]) -> None:
                 shutil.rmtree(build_path)
         elif arg == "view":
             cmd = ["python", "-m", "sphinx_autobuild", "--port", "9876"]
+        elif arg == "watch":
+            cmd = ["python", "-m", "sphinx_autobuild", "--watch", docs_path,  "--port", "9877"]
         else:
             other_args.append(arg)
 
