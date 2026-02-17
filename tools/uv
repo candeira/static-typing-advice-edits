@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 TOOLS="$( cd "$( dirname "${BASH_SOURCE[0]:-$0}" )" && pwd )"
 BOOTSTRAP_VENV="$TOOLS/.bootstrap-venv"

@@ -11,7 +11,7 @@ here = pathlib.Path(__file__).parent
 
 def run(*args: str) -> None:
     try:
-        subprocess.run(["/bin/bash", str(here / "uv"), "run", *args], check=True)
+        subprocess.run(["/usr/bin/env", "bash", str(here / "uv"), "run", *args], check=True)
     except subprocess.CalledProcessError as e:
         sys.exit(e.returncode)
 
